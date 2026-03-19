@@ -1,7 +1,8 @@
 # Polylang Slug
 - Contributors: grapplerulrich
-- Requires at least: 3.9
-- Tested up to: 4.9.6
+- Requires at least: 4.0
+- Requires PHP: 8.0
+- Tested up to: 6.4
 - License: GPLv2 or later
 - License URI: http://www.gnu.org/licenses/gpl-2.0.html
 - Tags: polylang, single-slug
@@ -18,6 +19,10 @@ This plugin is *not* being actively developed. I recommend using [Polylang Pro](
 Install the plugin and activate it and that is it. There is no settings page or visable output.
 
 ## Changelog
+
+### 0.3.0 - 19 March 2026
+* Require PHP 8.0 or later
+* Support only Posts, Pages, and custom post types (CPTs); attachments are no longer processed
 
 ### 0.2.3 - 09 March 2022
 * Fix comparison operator in version_compare() calls for PHP8 compatibility - props @chesio

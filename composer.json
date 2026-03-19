@@ -15,7 +15,7 @@
 		"issues": "https://github.com/grappler/polylang-slug/issues"
 	},
 	"require" : {
-		"php"                        : ">=5.3",
+		"php"                        : ">=8.0",
 		"wpackagist-plugin/polylang" : "*"
 	}
 }
