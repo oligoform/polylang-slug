@@ -16,9 +16,9 @@
  * Plugin URI:        https://github.com/grappler/polylang-slug
  * GitHub Plugin URI: https://github.com/grappler/polylang-slug
  * Description:       Allows same slug for multiple languages in Polylang
- * Version:           0.2.3
+ * Version:           0.3.0
  * Requires at least: 4.0
- * Requires PHP:      5.3
+ * Requires PHP:      8.0
  * Author:            Ulrich Pogson
  * Author URI:        http://ulrich.pogson.ch/
  * License:           GPL-2.0+
@@ -83,19 +83,16 @@ function polylang_slug_unique_slug_in_language( $slug, $post_ID, $post_status, $
 	// " AND pll_tr.term_taxonomy_id IN (" . implode(',', $languages) . ")".
 	$where_clause = polylang_slug_model_post_where_clause( $lang );
 
-	// Polylang does not translate attachements - skip if it is one.
-	// @TODO Recheck this with the Polylang settings
-	if ( 'attachment' == $post_type ) {
+	// Attachments are not supported - skip.
+	if ( 'attachment' === $post_type ) {
+		return $slug;
+	}
 
-		// Attachment slugs must be unique across all types.
-		$check_sql = "SELECT post_name FROM $wpdb->posts $join_clause WHERE post_name = %s AND ID != %d $where_clause LIMIT 1";
-		$post_name_check = $wpdb->get_var( $wpdb->prepare( $check_sql, $original_slug, $post_ID ) );
-
-	} elseif ( is_post_type_hierarchical( $post_type ) ) {
+	if ( is_post_type_hierarchical( $post_type ) ) {
 
 		// Page slugs must be unique within their own trees. Pages are in a separate
 		// namespace than posts so page slugs are allowed to overlap post slugs.
-		$check_sql = "SELECT ID FROM $wpdb->posts $join_clause WHERE post_name = %s AND post_type IN ( %s, 'attachment' ) AND ID != %d AND post_parent = %d $where_clause LIMIT 1";
+		$check_sql = "SELECT ID FROM $wpdb->posts $join_clause WHERE post_name = %s AND post_type = %s AND ID != %d AND post_parent = %d $where_clause LIMIT 1";
 		$post_name_check = $wpdb->get_var( $wpdb->prepare( $check_sql, $original_slug, $post_type, $post_ID, $post_parent ) );
 
 	} else {
